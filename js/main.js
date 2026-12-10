@@ -7,6 +7,8 @@ const resultsContainer = document.getElementById("resultsContainer");
 //Attaching an on click listener to the calculate button.
 calculateBtn.addEventListener("click", function(){
 
+    resultsContainer.textContent = "";
+
     if (cidrInput.value === "" || ipInput.value === "") {
         console.log("Please ensure IP & CIDR prefix fields are entered.");
         return;
