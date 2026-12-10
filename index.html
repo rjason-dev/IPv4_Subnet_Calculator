@@ -1,51 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
     
-<head>
-    <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPv4 Subnet Calculator</title>
-    <link rel="stylesheet" href="css/styles.css">
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>IPv4 Subnet Calculator</title>
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
 
-<body>
+    <body>
 
-    <header>
-        <h1>IPv4 Subnet Calculator</h1>
-        <p>Calculate IPv4 network parameters quickly and easily.</p>
-    </header>
+        <header>
+            <h1>IPv Subnet Calculator</h1>
+            <p>Calculate IPv4 network parameters quickly and easily.</p>
+        </header>
 
-<main>
+        <script src="js/validation.js"></script>
+        
+        <main>
 
-    <section class="calculator">
+            <section class="calculator">
 
-        <h2>Network Information</h2>
+                <h2>Network Information</h2>
 
-        <div class="input-group">
-            <label for="ipAddress">IPv4 Address</label>
-            <input type="text" id="ipAddress" placeholder="192.168.1.10">
-        </div>
+                <div class="input-group">
+                    <label for="ipAddress">IPv4 Address</label>
+                    <input type="text" id="ipAddress" placeholder="192.168.1.10">
+                </div>
 
-        <div class="input-group">
-            <label for="cidr">CIDR Prefix</label>
-            <input type="number" id="cidr" placeholder="24">
-        </div>
+                <div class="input-group">
+                    <label for="cidr">CIDR Prefix</label>
+                    <input type="number" id="cidr" placeholder="24">
+                </div>
 
-        <button id="calculateBtn">Calculate</button>
+                <button id="calculateBtn">Calculate</button>
 
-    </section>
+            </section>
 
-    <section class="results">
+            <section class="results">
 
-        <h2>Calculation Results</h2>
+                <h2>Calculation Results</h2>
 
-        <div id="resultsContainer">
-            <p>Enter an IPv4 address and CIDR prefix to see the results.</p>
-        </div>
+                <div id="resultsContainer">
+                    <p>Enter an IPv4 address and CIDR prefix to see the results.</p>
+                </div>
 
-    </section>
+            </section>
 
-</main>
+        </main>
 
-</body>
+        <script src="js/main.js"></script>
+
+    </body>
 
 </html>
