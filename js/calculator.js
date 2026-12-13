@@ -1,4 +1,4 @@
-function convertIpToInteger(ipAddress) {
+export function convertIpToInteger(ipAddress) {
 
     const octets = ipAddress.split(".");
 
@@ -9,7 +9,7 @@ function convertIpToInteger(ipAddress) {
     return firstOctet + secondOctet + thirdOctet + Number(octets[3]);
 }
 
-function convertIntegerToIp(integer) {
+export function convertIntegerToIp(integer) {
 
     const firstOctet = Math.floor(integer / (2 ** 24));
     const remainder = integer % (2 ** 24);
@@ -24,7 +24,7 @@ function convertIntegerToIp(integer) {
     return [firstOctet, secondOctet, thirdOctet, fourthOctet].join(".");
 }
 
-function generateSubnetMask(cidr) {
+export function generateSubnetMask(cidr) {
 
     let hostNetwork = "";
 
@@ -51,7 +51,7 @@ function generateSubnetMask(cidr) {
 
 }
 
-function convertToIp(binaryIp) {
+export function convertToIp(binaryIp) {
 
     const binaryOctets = binaryIp.split(".");
 
@@ -67,7 +67,7 @@ function convertToIp(binaryIp) {
     return convertedIpAddress;
 }
 
-function calculateNetworkAddress(ipAddress, cidr) {
+export function calculateNetworkAddress(ipAddress, cidr) {
 
     const subnetMaskAsInteger = convertIpToInteger (
         convertToIp(generateSubnetMask(cidr))
@@ -80,7 +80,7 @@ function calculateNetworkAddress(ipAddress, cidr) {
     return convertIntegerToIp(networkAddress >>> 0);
 }
 
-function calculateBroadCastAddress(ipAddress, cidr) {
+export function calculateBroadCastAddress(ipAddress, cidr) {
 
     const subnetMaskAsInteger = convertIpToInteger (
         convertToIp(generateSubnetMask(cidr))
@@ -95,13 +95,13 @@ function calculateBroadCastAddress(ipAddress, cidr) {
     return (convertIntegerToIp(broadCastAddress >>> 0));
 }
 
-function calculateTotalIpAddresses(cidr) {
+export function calculateTotalIpAddresses(cidr) {
 
     return 2 ** (32 - cidr);
 
 }
 
-function calculateUsableHostCount(cidr) {
+export function calculateUsableHostCount(cidr) {
 
     if(cidr === 31)
         return 2;
@@ -112,7 +112,7 @@ function calculateUsableHostCount(cidr) {
 
 }
 
-function calculateFirstUsableHost(ipAddress, cidr) {
+export function calculateFirstUsableHost(ipAddress, cidr) {
 
     const networkAddressAsInteger = convertIpToInteger(
         calculateNetworkAddress(ipAddress, cidr)
@@ -125,7 +125,7 @@ function calculateFirstUsableHost(ipAddress, cidr) {
 
 }
 
-function calculateLastUsableHost(ipAddress, cidr) {
+export function calculateLastUsableHost(ipAddress, cidr) {
 
     const broadcastAddressAsInteger = convertIpToInteger(
         calculateBroadCastAddress(ipAddress, cidr)
@@ -140,7 +140,7 @@ function calculateLastUsableHost(ipAddress, cidr) {
 
 }
 
-function convertIpToBinary(ipAddress) {
+export function convertIpToBinary(ipAddress) {
 
     const octets = ipAddress.split(".");
 
