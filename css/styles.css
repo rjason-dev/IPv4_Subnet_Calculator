@@ -68,3 +68,7 @@ button {
 button:hover {
     background-color: #1d4ed8;
 }
+
+#resultsContainer {
+    white-space: pre-line;
+}
